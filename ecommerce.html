@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE STORE – Premium Shopping</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --cream: #f7f3ed;
+      --dark: #1a1208;
+      --gold: #c9a84c;
+      --gold-light: #e8c97e;
+      --rust: #c05c2c;
+      --sage: #6b7c5e;
+      --card-bg: #ffffff;
+      --border: #e8e0d4;
+      --text-muted: #8a7f72;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* ── NAVBAR ── */
+    .navbar-luxe {
+      background: var(--dark);
+      padding: 0 2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .brand span { color: #fff; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+    .cart-btn {
+      background: var(--gold);
+      border: none;
+      color: var(--dark);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .cart-btn:hover { background: var(--gold-light); transform: scale(1.03); }
+    .cart-badge {
+      background: var(--rust);
+      color: #fff;
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      font-size: 0.7rem;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .search-bar {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 6px 14px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+      width: 200px;
+      transition: background 0.2s;
+    }
+    .search-bar::placeholder { color: #999; }
+    .search-bar:focus { background: rgba(255,255,255,0.18); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #2e1f0d 50%, #1a1208 100%);
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 4rem 3rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -50px; top: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: 40%; bottom: -100px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(192,92,44,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 580px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      color: #aaa;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--dark); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .stat { color: #fff; }
+    .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--gold); font-family: 'Playfair Display', serif; }
+    .stat-label { font-size: 0.75rem; color: #888; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── CATEGORIES ── */
+    .section { padding: 4rem 2rem; }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-line {
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0.5rem 0 2rem;
+    }
+    .cat-card {
+      background: var(--dark);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+    .cat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+    .cat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .cat-name {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .cat-count { color: var(--gold); font-size: 0.8rem; margin-top: 0.3rem; }
+    .cat-card.active { background: var(--gold); }
+    .cat-card.active .cat-name { color: var(--dark); }
+    .cat-card.active .cat-count { color: var(--dark); opacity: 0.7; }
+
+    /* ── FILTERS BAR ── */
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .filter-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--dark);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+    .results-count { margin-left: auto; font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ── PRODUCT CARDS ── */
+    .product-grid { padding: 2rem; }
+    .prod-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+      height: 100%;
+    }
+    .prod-card:hover { transform: translateY(-5px); box-shadow: 0 14px 35px rgba(0,0,0,0.1); }
+    .prod-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+    .prod-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--rust);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .prod-badge.new { background: var(--sage); }
+    .wishlist-btn {
+      position: absolute;
+      top: 10px; right: 12px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+    .wishlist-btn:hover { background: var(--rust); color: #fff; }
+    .wishlist-btn.loved { background: var(--rust); color: #fff; }
+    .prod-body { padding: 1.2rem; }
+    .prod-category { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .prod-name { font-size: 1rem; font-weight: 600; margin: 0.3rem 0; color: var(--dark); line-height: 1.3; }
+    .prod-rating { display: flex; align-items: center; gap: 4px; margin: 0.4rem 0; }
+    .stars { color: var(--gold); font-size: 0.8rem; }
+    .rating-count { font-size: 0.75rem; color: var(--text-muted); }
+    .prod-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; }
+    .prod-price { font-size: 1.25rem; font-weight: 700; color: var(--dark); font-family: 'Playfair Display', serif; }
+    .prod-price-old { font-size: 0.85rem; color: var(--text-muted); text-decoration: line-through; margin-left: 5px; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+    .add-btn {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .add-btn:hover { background: var(--gold); color: var(--dark); }
+    .add-btn.added { background: var(--sage); color: #fff; }
+
+    /* ── CART DRAWER ── */
+    .cart-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: 420px; max-width: 100vw;
+      height: 100vh;
+      background: var(--cream);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-head {
+      background: var(--dark);
+      color: #fff;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-head h3 { font-size: 1.2rem; color: var(--gold); }
+    .close-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .close-btn:hover { background: var(--rust); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.2rem; }
+    .cart-empty { text-align: center; padding: 3rem 1rem; }
+    .cart-empty-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .cart-empty p { color: var(--text-muted); font-size: 0.95rem; }
+    .cart-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border: 1px solid var(--border);
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity:0; transform: translateX(20px); } to { opacity:1; transform: translateX(0); } }
+    .cart-item-img { font-size: 2.5rem; min-width: 55px; height: 55px; background: var(--cream); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+    .cart-item-cat { font-size: 0.75rem; color: var(--text-muted); }
+    .cart-item-price { font-weight: 700; color: var(--dark); font-size: 1rem; font-family: 'Playfair Display', serif; }
+    .qty-control { display: flex; align-items: center; gap: 8px; margin-top: 0.4rem; }
+    .qty-btn {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .qty-btn:hover { background: var(--gold); border-color: var(--gold); }
+    .qty-num { font-size: 0.85rem; font-weight: 700; min-width: 20px; text-align: center; }
+    .remove-btn {
+      background: none; border: none;
+      color: var(--text-muted); cursor: pointer;
+      font-size: 1rem; transition: color 0.2s;
+    }
+    .remove-btn:hover { color: var(--rust); }
+    .cart-footer {
+      padding: 1.5rem;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .cart-subtotal span { font-size: 0.9rem; color: var(--text-muted); }
+    .cart-subtotal .total { font-size: 1.3rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+    .checkout-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 16px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+      letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .checkout-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .free-shipping {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--sage);
+      font-weight: 600;
+      margin-top: 0.7rem;
+    }
+
+    /* ── TOAST ── */
+    .toast-notif {
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 9999;
+      transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+    .toast-notif.show { transform: translateX(-50%) translateY(0); }
+    .toast-notif i { color: var(--gold); }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      background: var(--gold);
+      padding: 10px 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--dark);
+    }
+    .promo-banner span { text-decoration: underline; cursor: pointer; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); letter-spacing: 3px; margin-bottom: 0.5rem; }
+    .footer-tagline { font-size: 0.82rem; color: #666; margin-bottom: 1.5rem; }
+    .footer h6 { color: #fff; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem; font-weight: 700; }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 0.5rem; }
+    .footer ul li a { color: #888; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer ul li a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid #2d2d2d; margin-top: 2rem; padding-top: 1rem; text-align: center; font-size: 0.78rem; color: #555; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 3rem 1.5rem; min-height: 400px; }
+      .hero-stats { gap: 1.2rem; }
+      .cart-drawer { width: 100vw; }
+      .search-bar { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<!-- React + Babel CDN -->
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback } = React;
+
+// ── PRODUCT DATA ──────────────────────────────────────────────
+const PRODUCTS = [
+  { id:1,  name:"Ceramic Pour-Over Set",   category:"Kitchen",   price:89,  oldPrice:120, rating:4.8, reviews:124, emoji:"☕", badge:"Sale",  isNew:false },
+  { id:2,  name:"Linen Throw Blanket",     category:"Home",      price:65,  oldPrice:null,rating:4.9, reviews:89,  emoji:"🛏️", badge:"New",   isNew:true  },
+  { id:3,  name:"Leather Tote Bag",        category:"Fashion",   price:145, oldPrice:190, rating:4.7, reviews:211, emoji:"👜", badge:"Sale",  isNew:false },
+  { id:4,  name:"Scented Soy Candle",      category:"Home",      price:38,  oldPrice:null,rating:4.9, reviews:302, emoji:"🕯️", badge:null,    isNew:false },
+  { id:5,  name:"Bamboo Watch",            category:"Fashion",   price:195, oldPrice:240, rating:4.6, reviews:78,  emoji:"⌚", badge:"Sale",  isNew:false },
+  { id:6,  name:"Wireless Earbuds",        category:"Tech",      price:129, oldPrice:null,rating:4.8, reviews:445, emoji:"🎧", badge:"New",   isNew:true  },
+  { id:7,  name:"Marble Rolling Pin",      category:"Kitchen",   price:52,  oldPrice:70,  rating:4.7, reviews:56,  emoji:"🍞", badge:"Sale",  isNew:false },
+  { id:8,  name:"Succulent Planter Set",   category:"Home",      price:44,  oldPrice:null,rating:4.9, reviews:188, emoji:"🌿", badge:null,    isNew:false },
+  { id:9,  name:"Merino Wool Scarf",       category:"Fashion",   price:88,  oldPrice:110, rating:4.8, reviews:134, emoji:"🧣", badge:"Sale",  isNew:false },
+  { id:10, name:"Smart Desk Lamp",         category:"Tech",      price:79,  oldPrice:null,rating:4.6, reviews:267, emoji:"💡", badge:"New",   isNew:true  },
+  { id:11, name:"Hand-Thrown Mug",         category:"Kitchen",   price:34,  oldPrice:null,rating:5.0, reviews:93,  emoji:"🍵", badge:null,    isNew:false },
+  { id:12, name:"Linen Cushion Cover",     category:"Home",      price:28,  oldPrice:40,  rating:4.7, reviews:71,  emoji:"🛋️", badge:"Sale",  isNew:false },
+];
+
+const CATEGORIES = ["All", "Kitchen", "Home", "Fashion", "Tech"];
+const SORT_OPTIONS = ["Featured", "Price: Low–High", "Price: High–Low", "Top Rated"];
+
+// ── STAR RATING ───────────────────────────────────────────────
+function Stars({ rating }) {
+  return (
+    <span className="stars">
+      {[1,2,3,4,5].map(s => (
+        <i key={s} className={`bi bi-star${s <= Math.floor(rating) ? '-fill' : s - 0.5 <= rating ? '-half' : ''}`}></i>
+      ))}
+    </span>
+  );
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function Toast({ msg, show }) {
+  return (
+    <div className={`toast-notif ${show ? 'show' : ''}`}>
+      <i className="bi bi-bag-check-fill"></i> {msg}
+    </div>
+  );
+}
+
+// ── PRODUCT CARD ──────────────────────────────────────────────
+function ProductCard({ product, onAdd, inCart }) {
+  const [loved, setLoved] = useState(false);
+  const [added, setAdded] = useState(false);
+
+  const handleAdd = () => {
+    onAdd(product);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
+  };
+
+  return (
+    <div className="prod-card h-100">
+      <div className="prod-img">
+        <span style={{fontSize:'5rem'}}>{product.emoji}</span>
+        {product.badge && (
+          <span className={`prod-badge ${product.isNew ? 'new' : ''}`}>{product.badge}</span>
+        )}
+        <button
+          className={`wishlist-btn ${loved ? 'loved' : ''}`}
+          onClick={() => setLoved(!loved)}
+          title="Add to Wishlist"
+        >
+          <i className={`bi bi-heart${loved ? '-fill' : ''}`}></i>
+        </button>
+      </div>
+      <div className="prod-body">
+        <div className="prod-category">{product.category}</div>
+        <div className="prod-name">{product.name}</div>
+        <div className="prod-rating">
+          <Stars rating={product.rating} />
+          <span className="rating-count">({product.reviews})</span>
+        </div>
+        <div className="prod-footer">
+          <div>
+            <span className="prod-price">${product.price}</span>
+            {product.oldPrice && <span className="prod-price-old">${product.oldPrice}</span>}
+          </div>
+          <button className={`add-btn ${added ? 'added' : ''}`} onClick={handleAdd}>
+            <i className={`bi bi-${added ? 'check-lg' : 'bag-plus'}`}></i>
+            {added ? 'Added!' : 'Add'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── CART ITEM ─────────────────────────────────────────────────
+function CartItem({ item, onRemove, onQty }) {
+  return (
+    <div className="cart-item">
+      <div className="cart-item-img">{item.emoji}</div>
+      <div className="cart-item-info">
+        <div className="cart-item-name">{item.name}</div>
+        <div className="cart-item-cat">{item.category}</div>
+        <div className="qty-control">
+          <button className="qty-btn" onClick={() => onQty(item.id, -1)}>−</button>
+          <span className="qty-num">{item.qty}</span>
+          <button className="qty-btn" onClick={() => onQty(item.id, 1)}>+</button>
+        </div>
+      </div>
+      <div style={{textAlign:'right'}}>
+        <div className="cart-item-price">${(item.price * item.qty).toFixed(0)}</div>
+        <button className="remove-btn mt-2" onClick={() => onRemove(item.id)}>
+          <i className="bi bi-trash3"></i>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── MAIN APP ──────────────────────────────────────────────────
+function App() {
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeSort, setActiveSort] = useState("Featured");
+  const [search, setSearch] = useState("");
+  const [toast, setToast] = useState({ show: false, msg: '' });
+
+  const showToast = (msg) => {
+    setToast({ show: true, msg });
+    setTimeout(() => setToast({ show: false, msg: '' }), 2500);
+  };
+
+  const addToCart = (product) => {
+    setCart(prev => {
+      const ex = prev.find(i => i.id === product.id);
+      if (ex) return prev.map(i => i.id === product.id ? {...i, qty: i.qty+1} : i);
+      return [...prev, {...product, qty: 1}];
+    });
+    showToast(`${product.name} added to cart`);
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prev => prev.filter(i => i.id !== id));
+  };
+
+  const changeQty = (id, delta) => {
+    setCart(prev => prev
+      .map(i => i.id === id ? {...i, qty: Math.max(1, i.qty + delta)} : i)
+    );
+  };
+
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const cartCount = cart.reduce((s, i) => s + i.qty, 0);
+
+  // Filter + Sort products
+  let filtered = PRODUCTS.filter(p => {
+    const matchCat = activeCategory === "All" || p.category === activeCategory;
+    const matchSearch = p.name.toLowerCase().includes(search.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  if (activeSort === "Price: Low–High") filtered = [...filtered].sort((a,b) => a.price - b.price);
+  if (activeSort === "Price: High–Low") filtered = [...filtered].sort((a,b) => b.price - a.price);
+  if (activeSort === "Top Rated") filtered = [...filtered].sort((a,b) => b.rating - a.rating);
+
+  // Category icons
+  const catIcons = { All:'🛍️', Kitchen:'🍳', Home:'🏡', Fashion:'👗', Tech:'📱' };
+  const catCounts = (cat) => cat === "All" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat).length;
+
+  return (
+    <>
+      {/* Promo Banner */}
+      <div className="promo-banner">
+        🎉 FREE SHIPPING on orders over $75 · <span>Use code: LUXE20 for 20% off</span> · Limited time only!
+      </div>
+
+      {/* Navbar */}
+      <nav className="navbar-luxe">
+        <div className="brand">LUXE<span>.</span></div>
+        <ul className="nav-links">
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Collections</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <div className="nav-actions">
+          <input
+            type="text"
+            className="search-bar"
+            placeholder="Search products..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+          <button className="cart-btn" onClick={() => setCartOpen(true)}>
+            <i className="bi bi-bag-fill"></i>
+            Cart
+            {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-content">
+          <span className="hero-badge">✦ New Collection 2025</span>
+          <h1>
+            Curated for the<br />
+            <span>Modern Home</span>
+          </h1>
+          <p>
+            Discover handpicked essentials where craftsmanship meets contemporary design.
+            Slow living, elevated.
+          </p>
+          <div className="hero-btns">
+            <button className="btn-gold" onClick={() => document.getElementById('shop').scrollIntoView({behavior:'smooth'})}>
+              Shop Now <i className="bi bi-arrow-right ms-1"></i>
+            </button>
+            <button className="btn-outline-gold">View Lookbook</button>
+          </div>
+          <div className="hero-stats">
+            <div className="stat">
+              <div className="stat-num">10K+</div>
+              <div className="stat-label">Happy Customers</div>
+            </div>
+            <div className="stat">
+              <div className="stat-num">500+</div>
+              <div className="stat-label">Curated Products</div>
+            </div>
+            <div className="stat">
+              <div className="stat-num">4.9★</div>
+              <div className="stat-label">Avg. Rating</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="section" id="shop">
+        <div className="container-fluid px-2">
+          <p className="section-title">Browse Categories</p>
+          <div className="section-line"></div>
+          <div className="row g-3">
+            {CATEGORIES.map(cat => (
+              <div key={cat} className="col-6 col-sm-4 col-md-2">
+                <div
+                  className={`cat-card ${activeCategory === cat ? 'active' : ''}`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  <div className="cat-icon">{catIcons[cat]}</div>
+                  <div className="cat-name">{cat}</div>
+                  <div className="cat-count">{catCounts(cat)} items</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Filter Bar */}
+      <div className="filters-bar">
+        <span className="filter-label">Sort By</span>
+        {SORT_OPTIONS.map(opt => (
+          <button
+            key={opt}
+            className={`filter-btn ${activeSort === opt ? 'active' : ''}`}
+            onClick={() => setActiveSort(opt)}
+          >{opt}</button>
+        ))}
+        <span className="results-count">{filtered.length} products found</span>
+      </div>
+
+      {/* Product Grid */}
+      <div className="product-grid">
+        {filtered.length === 0 ? (
+          <div className="text-center py-5">
+            <div style={{fontSize:'4rem'}}>🔍</div>
+            <p style={{color:'var(--text-muted)', marginTop:'1rem'}}>No products found. Try a different search.</p>
+          </div>
+        ) : (
+          <div className="row g-4">
+            {filtered.map(p => (
+              <div key={p.id} className="col-6 col-md-4 col-lg-3">
+                <ProductCard
+                  product={p}
+                  onAdd={addToCart}
+                  inCart={cart.some(i => i.id === p.id)}
+                />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="container-fluid">
+          <div className="row g-4">
+            <div className="col-md-4">
+              <div className="footer-brand">LUXE.</div>
+              <div className="footer-tagline">Premium goods for mindful living.</div>
+              <div style={{display:'flex', gap:'12px', marginTop:'1rem'}}>
+                {['instagram','twitter','facebook','youtube'].map(s => (
+                  <a key={s} href="#" style={{color:'#666', fontSize:'1.2rem', transition:'color 0.2s'}}
+                    onMouseEnter={e => e.target.style.color='#c9a84c'}
+                    onMouseLeave={e => e.target.style.color='#666'}>
+                    <i className={`bi bi-${s}`}></i>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="col-6 col-md-2">
+              <h6>Shop</h6>
+              <ul>
+                {['New Arrivals','Best Sellers','Sale','Gift Cards'].map(l => (
+                  <li key={l}><a href="#">{l}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-6 col-md-2">
+              <h6>Help</h6>
+              <ul>
+                {['Shipping Policy','Returns','FAQ','Contact Us'].map(l => (
+                  <li key={l}><a href="#">{l}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-md-4">
+              <h6>Newsletter</h6>
+              <p style={{fontSize:'0.82rem', color:'#666', marginBottom:'1rem'}}>Get exclusive deals and new arrivals.</p>
+              <div style={{display:'flex', gap:'8px'}}>
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  style={{
+                    flex:1, background:'rgba(255,255,255,0.07)', border:'1px solid #333',
+                    borderRadius:'20px', padding:'10px 16px', color:'#fff', fontSize:'0.83rem', outline:'none'
+                  }}
+                />
+                <button style={{
+                  background:'var(--gold)', border:'none', borderRadius:'20px',
+                  padding:'10px 18px', fontWeight:'700', color:'var(--dark)', cursor:'pointer', fontSize:'0.82rem'
+                }}>Join</button>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            © 2025 LUXE Store. All rights reserved. · Privacy Policy · Terms of Service
+          </div>
+        </div>
+      </footer>
+
+      {/* Cart Overlay */}
+      <div className={`cart-overlay ${cartOpen ? 'open' : ''}`} onClick={() => setCartOpen(false)} />
+
+      {/* Cart Drawer */}
+      <div className={`cart-drawer ${cartOpen ? 'open' : ''}`}>
+        <div className="cart-head">
+          <h3><i className="bi bi-bag me-2"></i>Your Cart</h3>
+          <button className="close-btn" onClick={() => setCartOpen(false)}>
+            <i className="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div className="cart-items">
+          {cart.length === 0 ? (
+            <div className="cart-empty">
+              <div className="cart-empty-icon">🛍️</div>
+              <h5 style={{marginBottom:'0.5rem'}}>Your cart is empty</h5>
+              <p>Add some beautiful items to get started!</p>
+              <button className="btn-gold mt-3" style={{padding:'10px 28px'}} onClick={() => setCartOpen(false)}>
+                Browse Products
+              </button>
+            </div>
+          ) : (
+            cart.map(item => (
+              <CartItem
+                key={item.id}
+                item={item}
+                onRemove={removeFromCart}
+                onQty={changeQty}
+              />
+            ))
+          )}
+        </div>
+
+        {cart.length > 0 && (
+          <div className="cart-footer">
+            <div className="cart-subtotal">
+              <span>Subtotal ({cartCount} items)</span>
+              <span className="total">${total.toFixed(2)}</span>
+            </div>
+            <div style={{display:'flex', justifyContent:'space-between', fontSize:'0.82rem', color:'var(--text-muted)', marginTop:'4px'}}>
+              <span>Shipping</span>
+              <span style={{color:'var(--sage)', fontWeight:600}}>{total >= 75 ? 'FREE' : `$${(8.99).toFixed(2)}`}</span>
+            </div>
+            <button className="checkout-btn">
+              <i className="bi bi-lock-fill me-2"></i>Secure Checkout
+            </button>
+            <div className="free-shipping">
+              {total >= 75
+                ? '🎉 You qualify for free shipping!'
+                : `Add $${(75 - total).toFixed(2)} more for free shipping`}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Toast */}
+      <Toast msg={toast.msg} show={toast.show} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
